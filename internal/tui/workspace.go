@@ -31,7 +31,7 @@ func RenderWorkspace(toolName string, selectedTask *models.Task, activeTab Works
 
 	// Top Title Bar
 	titleStyle := lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary)
-	sb.WriteString(titleStyle.Render("📂 WORKSPACE ── " + strings.ToUpper(toolName)))
+	sb.WriteString(titleStyle.Render("WORKSPACE -- " + strings.ToUpper(toolName)))
 	sb.WriteString("\n\n")
 
 	// Render Special Screens
@@ -83,7 +83,7 @@ func RenderWorkspaceWithMonitors(toolName string, selectedTask *models.Task, act
 	if toolName == "Dashboard" {
 		var sb strings.Builder
 		titleStyle := lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary)
-		sb.WriteString(titleStyle.Render("📂 WORKSPACE ── DASHBOARD"))
+		sb.WriteString(titleStyle.Render("WORKSPACE -- DASHBOARD"))
 		sb.WriteString("\n\n")
 		renderDashboardWithMonitors(&sb, allTasks, monitors, width, height)
 		return buildWorkspaceBorder(sb.String(), active, width, height)
@@ -133,15 +133,16 @@ func renderTabs(sb *strings.Builder, activeTab WorkspaceTab) {
 		}
 	}
 
-	sb.WriteString(strings.Join(renderedTabs, " │ "))
+	sb.WriteString(strings.Join(renderedTabs, " | "))
+
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render(strings.Repeat("─", 60)))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render(strings.Repeat("-", 60)))
 	sb.WriteString("\n")
 }
 
 func renderTaskMeta(sb *strings.Builder, task *models.Task) {
 	metaStyle := lipgloss.NewStyle().Foreground(ColorMuted)
-	sb.WriteString(metaStyle.Render(fmt.Sprintf("Target: %s  │  Status: %s  │  Progress: %.0f%%  │  ID: %s",
+	sb.WriteString(metaStyle.Render(fmt.Sprintf("Target: %s  |  Status: %s  |  Progress: %.0f%%  |  ID: %s",
 		task.Target, task.Status, task.Progress*100, task.ID)))
 	sb.WriteString("\n")
 }
@@ -176,7 +177,7 @@ func renderSummaryView(sb *strings.Builder, task *models.Task, width int) {
 
 	// Render Findings
 	if len(task.Result.Findings) > 0 {
-		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("⚠️ DIAGNOSTIC FINDINGS:\n"))
+		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("DIAGNOSTIC FINDINGS:\n"))
 		for _, finding := range task.Result.Findings {
 			badge := ""
 			switch finding.Severity {
@@ -192,13 +193,13 @@ func renderSummaryView(sb *strings.Builder, task *models.Task, width int) {
 			sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  Suggestion: " + finding.Suggestion + "\n"))
 		}
 	} else {
-		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSuccess).Render("✔ No issues detected. The target is healthy.\n"))
+		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSuccess).Render("[OK] No issues detected. The target is healthy.\n"))
 	}
 }
 
 
 func renderDashboard(sb *strings.Builder, tasks []*models.Task, width int, height int) {
-	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("🚀 OPSDOCTOR DEVOPS WORKBENCH"))
+	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("OPSDOCTOR DEVOPS WORKBENCH"))
 	sb.WriteString("\n\n")
 	sb.WriteString("Welcome to OpsDoctor, the professional Go TUI diagnostics toolbox.\n")
 	sb.WriteString("Run concurrent DNS checks, SSL handshakes, and network checks easily.\n\n")
@@ -220,25 +221,25 @@ func renderDashboard(sb *strings.Builder, tasks []*models.Task, width int, heigh
 	// Summary Cards
 	cardStyle := lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(ColorMuted).Padding(1, 2).MarginRight(2)
 
-	c1 := cardStyle.BorderForeground(ColorSecondary).Render(fmt.Sprintf("🏃 RUNNING\n   %d", running))
-	c2 := cardStyle.BorderForeground(ColorSuccess).Render(fmt.Sprintf("✔ SUCCESS\n   %d", success))
-	c3 := cardStyle.BorderForeground(ColorWarning).Render(fmt.Sprintf("⚠️ WARNING\n   %d", warning))
-	c4 := cardStyle.BorderForeground(ColorError).Render(fmt.Sprintf("❌ FAILED\n   %d", failed))
+	c1 := cardStyle.BorderForeground(ColorSecondary).Render(fmt.Sprintf("RUNNING\n   %d", running))
+	c2 := cardStyle.BorderForeground(ColorSuccess).Render(fmt.Sprintf("SUCCESS\n   %d", success))
+	c3 := cardStyle.BorderForeground(ColorWarning).Render(fmt.Sprintf("WARNING\n   %d", warning))
+	c4 := cardStyle.BorderForeground(ColorError).Render(fmt.Sprintf("FAILED\n   %d", failed))
 
 	cardsRow := lipgloss.JoinHorizontal(lipgloss.Top, c1, c2, c3, c4)
 	sb.WriteString(cardsRow)
 	sb.WriteString("\n\n")
 
 	sb.WriteString(lipgloss.NewStyle().Bold(true).Render("Getting Started & Key Shortcuts:\n"))
-	sb.WriteString("  • Press [Ctrl+N] to queue a new task.\n")
-	sb.WriteString("  • Use [Tab] or [Shift+Tab] to switch focus between Panels.\n")
-	sb.WriteString("  • In Task Manager panel, select tasks to view results.\n")
-	sb.WriteString("  • Press [?] to toggle full help shortcuts overlay.\n")
-	sb.WriteString("  • Press [q] to exit application safely.\n")
+	sb.WriteString("  * Press [Ctrl+N] to queue a new task.\n")
+	sb.WriteString("  * Use [Tab] or [Shift+Tab] to switch focus between Panels.\n")
+	sb.WriteString("  * In Task Manager panel, select tasks to view results.\n")
+	sb.WriteString("  * Press [?] to toggle full help shortcuts overlay.\n")
+	sb.WriteString("  * Press [q] to exit application safely.\n")
 }
 
 func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, monitors []monitorItem, width int, height int) {
-	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("🚀 OPSDOCTOR DEVOPS WORKBENCH"))
+	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("OPSDOCTOR DEVOPS WORKBENCH"))
 	sb.WriteString("\n\n")
 
 	running, success, warning, failed := 0, 0, 0, 0
@@ -257,19 +258,19 @@ func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, moni
 
 	cardStyle := lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(ColorMuted).Padding(1, 2).MarginRight(2)
 
-	c1 := cardStyle.BorderForeground(ColorSecondary).Render(fmt.Sprintf("🏃 RUNNING\n   %d", running))
-	c2 := cardStyle.BorderForeground(ColorSuccess).Render(fmt.Sprintf("✔ SUCCESS\n   %d", success))
-	c3 := cardStyle.BorderForeground(ColorWarning).Render(fmt.Sprintf("⚠️ WARNING\n   %d", warning))
-	c4 := cardStyle.BorderForeground(ColorError).Render(fmt.Sprintf("❌ FAILED\n   %d", failed))
+	c1 := cardStyle.BorderForeground(ColorSecondary).Render(fmt.Sprintf("RUNNING\n   %d", running))
+	c2 := cardStyle.BorderForeground(ColorSuccess).Render(fmt.Sprintf("SUCCESS\n   %d", success))
+	c3 := cardStyle.BorderForeground(ColorWarning).Render(fmt.Sprintf("WARNING\n   %d", warning))
+	c4 := cardStyle.BorderForeground(ColorError).Render(fmt.Sprintf("FAILED\n   %d", failed))
 
 	cardsRow := lipgloss.JoinHorizontal(lipgloss.Top, c1, c2, c3, c4)
 	sb.WriteString(cardsRow)
 	sb.WriteString("\n\n")
 
 	// Monitor list
-	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("📡 MONITORED HOSTS"))
+	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("MONITORED HOSTS"))
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [a] to add host │ [d] to delete selected │ [e] to toggle enable"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [a] to add host | [d] to delete selected | [e] to toggle enable"))
 	sb.WriteString("\n\n")
 
 	// Collect all unique tools across monitors
@@ -440,7 +441,7 @@ func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, moni
 }
 
 func renderSettings(sb *strings.Builder, cfg *config.Config, width int, height int) {
-	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("🛠️ APPLICATION CONFIGURATION"))
+	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("APPLICATION CONFIGURATION"))
 	sb.WriteString("\n\n")
 	sb.WriteString("Current settings (loaded from config.yaml and environment):\n\n")
 
@@ -477,7 +478,7 @@ func renderSettings(sb *strings.Builder, cfg *config.Config, width int, height i
 }
 
 func renderHistory(sb *strings.Builder, tasks []*models.Task, width int, height int) {
-	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("📜 SESSION DIAGNOSTICS HISTORY"))
+	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("SESSION DIAGNOSTICS HISTORY"))
 	sb.WriteString("\n\n")
 	sb.WriteString("This panel lists diagnostic tasks executed during the current session.\n")
 	sb.WriteString("In Phase 2, this will persist to SQLite database across runs.\n\n")
@@ -510,7 +511,7 @@ func renderHistory(sb *strings.Builder, tasks []*models.Task, width int, height 
 }
 
 func renderTaskManager(sb *strings.Builder, tasks []*models.Task, width int, height int) {
-	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("⚙️ CONCURRENT TASK MANAGER"))
+	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("CONCURRENT TASK MANAGER"))
 	sb.WriteString("\n\n")
 	sb.WriteString("OpsDoctor runs network probes asynchronously using a Go Worker Pool.\n")
 	sb.WriteString("This ensures network blocking operations never freeze the user interface.\n\n")

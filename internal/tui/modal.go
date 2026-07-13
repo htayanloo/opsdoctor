@@ -127,14 +127,14 @@ func (f *AddMonitorForm) Update(msg tea.Msg) (tea.Cmd, bool) {
 func (f *AddMonitorForm) Render(width int, height int) string {
 	var sb strings.Builder
 
-	sb.WriteString(StyleModalTitle.Render("📡 ADD MONITORED HOST"))
+	sb.WriteString(StyleModalTitle.Render("ADD MONITORED HOST"))
 	sb.WriteString("\n\n")
 
 	for i, field := range f.Fields {
 		cursor := "  "
 		labelStyle := lipgloss.NewStyle().Foreground(lipgloss.Color("#CDD6F4"))
 		if i == f.SelectedIndex {
-			cursor = "➔ "
+			cursor = "-> "
 			labelStyle = lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary)
 		}
 
@@ -168,7 +168,7 @@ func (f *AddMonitorForm) Render(width int, height int) string {
 	}
 
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  [Enter] Save  │  [Esc] Cancel  │  [Space] Toggle Tool  │  [Up/Down] Navigate"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  [Enter] Save  |  [Esc] Cancel  |  [Space] Toggle Tool  |  [Up/Down] Navigate"))
 
 	dialog := StyleModal.Width(width - 8).Height(height - 6).Render(sb.String())
 	return lipgloss.Place(width, height, lipgloss.Center, lipgloss.Center, dialog)
@@ -487,7 +487,7 @@ func (f *NewTaskForm) Render(width int, height int) string {
 	// Render Tool Selection Row
 	toolSelectorLabel := "Select Tool: "
 	if f.SelectedIndex == len(f.Fields) {
-		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("➔ " + toolSelectorLabel))
+		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("-> " + toolSelectorLabel))
 		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Background(lipgloss.Color("#2E2E3E")).Render(" < " + f.SelectedTool + " > "))
 	} else {
 		sb.WriteString(lipgloss.NewStyle().Foreground(lipgloss.Color("#CDD6F4")).Render("  " + toolSelectorLabel))
@@ -500,7 +500,7 @@ func (f *NewTaskForm) Render(width int, height int) string {
 		marker := "  "
 		labelStyle := lipgloss.NewStyle().Foreground(lipgloss.Color("#CDD6F4"))
 		if i == f.SelectedIndex {
-			marker = "➔ "
+			marker = "-> "
 			labelStyle = lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary)
 		}
 
@@ -523,7 +523,7 @@ func (f *NewTaskForm) Render(width int, height int) string {
 	}
 
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [Enter] to Run Task  │  [Esc] to Close"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [Enter] to Run Task  |  [Esc] to Close"))
 
 	dialog := StyleModal.Render(sb.String())
 
@@ -581,14 +581,14 @@ func (m *MainModel) renderClipboardSelectModal(width int, height int) string {
 		marker := "  "
 		style := lipgloss.NewStyle().Foreground(lipgloss.Color("#CDD6F4"))
 		if i == m.ClipboardChoiceIndex {
-			marker = "➔ "
+			marker = "-> "
 			style = lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary)
 		}
 		sb.WriteString(style.Render(marker+choice) + "\n")
 	}
 
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [Enter] to Run  │  [Esc] to Cancel"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [Enter] to Run  |  [Esc] to Cancel"))
 
 	dialog := StyleModal.Height(12 + len(m.ClipboardChoices)).Render(sb.String())
 	return lipgloss.Place(width, height, lipgloss.Center, lipgloss.Center, dialog)
@@ -636,7 +636,7 @@ func (m *MainModel) renderAIAnalyzeModal(width int, height int) string {
 	m.ChatInput.Width = width - 16
 	sb.WriteString("  " + m.ChatInput.View())
 	sb.WriteString("\n\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  [Enter] Send  │  [Esc] Close  │  [Up/Down] Scroll"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  [Enter] Send  |  [Esc] Close  |  [Up/Down] Scroll"))
 
 	dialog := StyleModal.Width(width - 8).Height(height - 6).Render(sb.String())
 	return lipgloss.Place(width, height, lipgloss.Center, lipgloss.Center, dialog)
@@ -835,7 +835,7 @@ func (f *AIConfigForm) Render(width int, height int) string {
 		cursor := "  "
 		labelStyle := lipgloss.NewStyle().Foreground(lipgloss.Color("#CDD6F4"))
 		if i == f.SelectedIndex {
-			cursor = "➔ "
+			cursor = "-> "
 			labelStyle = lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary)
 		}
 
@@ -851,7 +851,7 @@ func (f *AIConfigForm) Render(width int, height int) string {
 	}
 
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [Enter] to Save  │  [Esc] to Cancel  │  [Tab] Navigation"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("Press [Enter] to Save  |  [Esc] to Cancel  |  [Tab] Navigation"))
 
 	dialog := StyleModal.Width(60).Height(14).Render(sb.String())
 	return lipgloss.Place(width, height, lipgloss.Center, lipgloss.Center, dialog)

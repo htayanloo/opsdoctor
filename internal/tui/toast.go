@@ -32,16 +32,16 @@ func RenderToast(toast *Toast, width int) string {
 	switch toast.Type {
 	case ToastSuccess:
 		style = lipgloss.NewStyle().Background(ColorSuccess).Foreground(lipgloss.Color("#FFFFFF")).Bold(true)
-		prefix = " ✔ SUCCESS: "
+		prefix = " [OK] SUCCESS: "
 	case ToastWarning:
 		style = lipgloss.NewStyle().Background(ColorWarning).Foreground(lipgloss.Color("#FFFFFF")).Bold(true)
-		prefix = " ⚠️ WARNING: "
+		prefix = " [!!] WARNING: "
 	case ToastError:
 		style = lipgloss.NewStyle().Background(ColorError).Foreground(lipgloss.Color("#FFFFFF")).Bold(true)
-		prefix = " ❌ ERROR: "
+		prefix = " [XX] ERROR: "
 	default:
 		style = lipgloss.NewStyle().Background(ColorSecondary).Foreground(lipgloss.Color("#FFFFFF")).Bold(true)
-		prefix = " ℹ️ INFO: "
+		prefix = " [i] INFO: "
 	}
 
 	content := prefix + toast.Message

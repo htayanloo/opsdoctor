@@ -13,7 +13,7 @@ func RenderTaskbar(tasks []*models.Task, selectedTaskID string, active bool, wid
 	var sb strings.Builder
 
 	titleStyle := lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary)
-	sb.WriteString(titleStyle.Render("⚡ TASK MANAGER (Multitasking Pool)"))
+	sb.WriteString(titleStyle.Render("TASK MANAGER (Multitasking Pool)"))
 	sb.WriteString("\n\n")
 
 	if len(tasks) == 0 {
@@ -31,10 +31,10 @@ func RenderTaskbar(tasks []*models.Task, selectedTaskID string, active bool, wid
 
 	// Columns: ID (short), Tool, Target, Status, Progress, Elapsed
 	headerStyle := lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary)
-	header := fmt.Sprintf("%-8s │ %-15s │ %-25s │ %-10s │ %-15s │ %-8s", "ID", "Tool", "Target", "Status", "Progress", "Duration")
+	header := fmt.Sprintf("%-8s | %-15s | %-25s | %-10s | %-15s | %-8s", "ID", "Tool", "Target", "Status", "Progress", "Duration")
 	sb.WriteString(headerStyle.Render(header))
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render(strings.Repeat("─", len(header))))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render(strings.Repeat("-", len(header))))
 	sb.WriteString("\n")
 
 	// Calculate max rows that fit: height - 2 (title) - 2 (header + separator) - 1 (margin) = height - 5
@@ -103,12 +103,12 @@ func RenderTaskbar(tasks []*models.Task, selectedTaskID string, active bool, wid
 			targetStr = targetStr[:20] + "..."
 		}
 
-		row := fmt.Sprintf("%-8s │ %-15s │ %-25s │ %-10s │ %-15s │ %-8s",
+		row := fmt.Sprintf("%-8s | %-15s | %-25s | %-10s | %-15s | %-8s",
 			shortID, task.Type, targetStr, statusBadge, progressBar, durationStr)
 
 		if task.ID == selectedTaskID {
 			selectedStyle := lipgloss.NewStyle().Background(lipgloss.Color("#2E2E3E")).Bold(true)
-			sb.WriteString(selectedStyle.Render("➔ " + row))
+			sb.WriteString(selectedStyle.Render("-> " + row))
 		} else {
 			sb.WriteString("  " + row)
 		}

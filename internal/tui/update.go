@@ -698,7 +698,7 @@ func (m *MainModel) getViewportContent(task *models.Task) string {
 		}
 
 		var sb strings.Builder
-		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("📋 TECHNICAL DETAILS:\n\n"))
+		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("TECHNICAL DETAILS:\n\n"))
 
 		detailsMap, ok := task.Result.Details.(map[string]any)
 		if !ok {
@@ -712,7 +712,7 @@ func (m *MainModel) getViewportContent(task *models.Task) string {
 
 		if len(task.Result.Findings) > 0 {
 			sb.WriteString("\n")
-			sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("⚠️ DIAGNOSTIC FINDINGS:\n"))
+			sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("DIAGNOSTIC FINDINGS:\n"))
 			for _, finding := range task.Result.Findings {
 				badge := ""
 				switch finding.Severity {
@@ -750,7 +750,7 @@ type hopInfo struct {
 func (m *MainModel) renderTracerouteGraph(task *models.Task) string {
 	var sb strings.Builder
 
-	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("🌐 NETWORK HOP GRAPH"))
+	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("NETWORK HOP GRAPH"))
 	sb.WriteString("\n\n")
 
 	detailsMap, ok := task.Result.Details.(map[string]any)
