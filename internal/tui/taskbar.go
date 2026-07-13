@@ -78,18 +78,18 @@ func RenderTaskbar(tasks []*models.Task, selectedTaskID string, active bool, wid
 			statusBadge = StyleBadgeMuted.Render(" UNKNOWN")
 		}
 
-		// Progress bar
-		progressBarWidth := 10
-		filledWidth := int(task.Progress * float64(progressBarWidth))
-		if filledWidth > progressBarWidth {
-			filledWidth = progressBarWidth
-		}
-		emptyWidth := progressBarWidth - filledWidth
-		progressBar := fmt.Sprintf("[%s%s] %3.0f%%",
-			lipgloss.NewStyle().Foreground(ColorSecondary).Render(strings.Repeat("█", filledWidth)),
-			strings.Repeat(" ", emptyWidth),
-			task.Progress*100,
-		)
+	// Progress bar
+	progressBarWidth := 10
+	filledWidth := int(task.Progress * float64(progressBarWidth))
+	if filledWidth > progressBarWidth {
+		filledWidth = progressBarWidth
+	}
+	emptyWidth := progressBarWidth - filledWidth
+	progressBar := fmt.Sprintf("[%s%s] %3.0f%%",
+		lipgloss.NewStyle().Foreground(ColorSecondary).Render(strings.Repeat("#", filledWidth)),
+		strings.Repeat(" ", emptyWidth),
+		task.Progress*100,
+	)
 
 		elapsed := task.ElapsedTime
 		if task.Status == models.StatusRunning {

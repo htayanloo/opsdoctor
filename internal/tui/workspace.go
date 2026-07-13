@@ -309,11 +309,11 @@ func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, moni
 	hostW := 20
 	intW := 8
 
-	sep := "─"
-	vline := "│"
+	sep := "-"
+	vline := "|"
 
 	// Helper: build separator line
-	buildSep := func(left, mid, right, fill string) string {
+	buildSep := func(left, mid, right string) string {
 		var b strings.Builder
 		b.WriteString(left)
 		b.WriteString(strings.Repeat(sep, hostW))
@@ -336,7 +336,7 @@ func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, moni
 	}
 
 	// Top border
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  " + buildSep("┌", "┬", "┐", sep)))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  " + buildSep("+", "+", "+")))
 	sb.WriteString("\n")
 
 	// Header row
@@ -353,14 +353,14 @@ func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, moni
 	sb.WriteString("\n")
 
 	// Mid separator
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  " + buildSep("├", "┼", "┤", sep)))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  " + buildSep("+", "+", "+")))
 	sb.WriteString("\n")
 
 	// Data rows
 	for i, m := range monitors {
 		prefix := "  "
 		if i == 0 {
-			prefix = "➔ "
+			prefix = "-> "
 		}
 
 		hostColor := ColorMuted
@@ -387,22 +387,22 @@ func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, moni
 				if status, ok := m.ToolStats[tool]; ok {
 					switch status {
 					case "Success":
-						icon = "✔ "
+						icon = "OK"
 						ic = ColorSuccess
 					case "Warning":
-						icon = "⚠ "
+						icon = "!!"
 						ic = ColorWarning
 					case "Failed":
-						icon = "✘ "
+						icon = "XX"
 						ic = ColorError
 					}
 				} else {
-					icon = "○ "
+					icon = ".."
 				}
 			} else if !hasTool {
 				icon = "  "
 			} else {
-				icon = "○ "
+				icon = ".."
 			}
 
 			content := icon + strings.Repeat(" ", colW-len(icon))
@@ -425,18 +425,18 @@ func renderDashboardWithMonitors(sb *strings.Builder, tasks []*models.Task, moni
 	}
 
 	// Bottom border
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  " + buildSep("└", "┴", "┘", sep)))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  " + buildSep("+", "+", "+")))
 	sb.WriteString("\n\n")
 
 	// Legend
 	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("  "))
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorSuccess).Render("✔ ok"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorSuccess).Render("OK = success"))
 	sb.WriteString("  ")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorWarning).Render("⚠ warn"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorWarning).Render("!! = warning"))
 	sb.WriteString("  ")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorError).Render("✘ fail"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorError).Render("XX = failed"))
 	sb.WriteString("  ")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("○ pending"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render(".. = pending"))
 }
 
 func renderSettings(sb *strings.Builder, cfg *config.Config, width int, height int) {

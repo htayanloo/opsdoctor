@@ -806,12 +806,12 @@ func (m *MainModel) renderTracerouteGraph(task *models.Task) string {
 		if hop.Status == "TIMEOUT" {
 			ttlStyle = lipgloss.NewStyle().Bold(true).Foreground(ColorMuted)
 		}
-		sb.WriteString(ttlStyle.Render(fmt.Sprintf("  %s ─ ", ttlStr)))
+		sb.WriteString(ttlStyle.Render(fmt.Sprintf("  %s - ", ttlStr)))
 
 		// RTT bar
 		if hop.Status == "TIMEOUT" {
 			barStyle := lipgloss.NewStyle().Foreground(ColorMuted)
-			sb.WriteString(barStyle.Render(strings.Repeat("░", graphWidth)))
+			sb.WriteString(barStyle.Render(strings.Repeat(".", graphWidth)))
 			sb.WriteString(barStyle.Render(" * * *"))
 		} else {
 			barLen := int((hop.RTT1 / maxRTT) * float64(graphWidth))
@@ -832,8 +832,8 @@ func (m *MainModel) renderTracerouteGraph(task *models.Task) string {
 			}
 
 			barStyle := lipgloss.NewStyle().Foreground(barColor)
-			sb.WriteString(barStyle.Render(strings.Repeat("█", barLen)))
-			sb.WriteString(barStyle.Render(strings.Repeat("░", graphWidth-barLen)))
+			sb.WriteString(barStyle.Render(strings.Repeat("#", barLen)))
+			sb.WriteString(barStyle.Render(strings.Repeat(".", graphWidth-barLen)))
 
 			// RTT value
 			rttStyle := lipgloss.NewStyle().Bold(true).Foreground(barColor)
@@ -846,7 +846,7 @@ func (m *MainModel) renderTracerouteGraph(task *models.Task) string {
 		infoStyle := lipgloss.NewStyle().Foreground(ColorMuted)
 		info := "        "
 		if hop.Status == "TIMEOUT" {
-			info += infoStyle.Render("└── * * * (Request Timed Out)")
+			info += infoStyle.Render("\\-- * * * (Request Timed Out)")
 		} else {
 			label := hop.IP
 			if hop.Host != hop.IP && hop.Host != "*" {
@@ -868,17 +868,13 @@ func (m *MainModel) renderTracerouteGraph(task *models.Task) string {
 				regionTag = lipgloss.NewStyle().Foreground(ColorMuted).Render(fmt.Sprintf(" (%s)", hop.Region))
 			}
 
-			sb.WriteString(infoStyle.Render(fmt.Sprintf("└── %s%s%s%s", label, privateTag, asnTag, regionTag)))
+			sb.WriteString(infoStyle.Render(fmt.Sprintf("\\-- %s%s%s%s", label, privateTag, asnTag, regionTag)))
 		}
 		sb.WriteString("\n")
 
 		// Connection line (except for last hop)
 		if i < len(hops)-1 {
-			if hop.Status == "TIMEOUT" {
-				sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("        │"))
-			} else {
-				sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("        │"))
-			}
+			sb.WriteString(lipgloss.NewStyle().Foreground(ColorMuted).Render("        |"))
 			sb.WriteString("\n")
 		}
 	}
@@ -887,15 +883,15 @@ func (m *MainModel) renderTracerouteGraph(task *models.Task) string {
 	sb.WriteString("\n")
 	sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorSecondary).Render("  LEGEND:"))
 	sb.WriteString("\n")
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorSuccess).Render("    █ <20ms    "))
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorSecondary).Render("█ 20-50ms    "))
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorWarning).Render("█ 50-100ms   "))
-	sb.WriteString(lipgloss.NewStyle().Foreground(ColorError).Render("█ >100ms"))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorSuccess).Render("    # <20ms    "))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorSecondary).Render("# 20-50ms    "))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorWarning).Render("# 50-100ms   "))
+	sb.WriteString(lipgloss.NewStyle().Foreground(ColorError).Render("# >100ms"))
 	sb.WriteString("\n\n")
 
 	// Summary stats
 	if len(task.Result.Findings) > 0 {
-		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("  ⚠️ FINDINGS:\n"))
+		sb.WriteString(lipgloss.NewStyle().Bold(true).Foreground(ColorPrimary).Render("  FINDINGS:\n"))
 		for _, f := range task.Result.Findings {
 			sb.WriteString(fmt.Sprintf("    • %s: %s\n", f.Title, f.Description))
 		}

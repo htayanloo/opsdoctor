@@ -34,12 +34,12 @@ func RenderStatusbar(currentTool string, activePanel string, tasks []*models.Tas
 	renderedTool := toolStyle.Render(toolText)
 
 	// Stats segment
-	statsText := fmt.Sprintf(" 🏃 %d │ ✔ %d │ ⚠️ %d │ ❌ %d ", running, success, warning, failed)
+	statsText := fmt.Sprintf(" > %d | OK %d | !! %d | XX %d ", running, success, warning, failed)
 	statsStyle := lipgloss.NewStyle().Foreground(ColorMuted)
 	renderedStats := statsStyle.Render(statsText)
 
 	// Quick Help segment (right-aligned)
-	helpText := "Press [?] Help │ [Ctrl+N] New Task │ [a] AI Diagnostics │ [Tab] Focus │ [q] Quit "
+	helpText := "Press [?] Help | [Ctrl+N] New Task | [a] AI Diagnostics | [Tab] Focus | [q] Quit "
 	helpStyle := lipgloss.NewStyle().Foreground(ColorMuted)
 	renderedHelp := helpStyle.Render(helpText)
 
